@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For You 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* ─── Reset & Base ─── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream:  #FEF9E7;
+    --gold:   #F5C842;
+    --coral:  #E8604A;
+    --red:    #C0392B;
+    --pink:   #F9A8A8;
+    --sage:   #4A7C59;
+    --chalk:  #D8E8C8;
+    --dark:   #3A2E2E;
+    --white:  #FFFDF5;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+    cursor: default;
+    user-select: none;
+  }
+
+  /* ─── Intro Screen ─── */
+  #intro {
+    position: fixed; inset: 0; z-index: 9999;
+    background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 40%, #9fd3e8 40%, #7EC8E3 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  #intro.fade-out { opacity: 0; pointer-events: none; transform: scale(1.04); }
+
+  #intro-canvas { width: 100%; max-width: 700px; height: 260px; }
+
+  .intro-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2rem, 6vw, 3.8rem);
+    color: var(--coral);
+    text-shadow: 0 2px 8px rgba(0,0,0,.1);
+    margin-top: 1.2rem;
+    letter-spacing: 1px;
+  }
+  .intro-subtitle {
+    font-size: 1.1rem; color: #7a5c3a; margin-top: .5rem;
+    font-weight: 300;
+  }
+  .intro-btn {
+    margin-top: 2rem;
+    padding: .85rem 2.8rem;
+    background: var(--coral);
+    color: #fff;
+    border: none; border-radius: 50px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.25rem;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(232,96,74,.4);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .intro-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(232,96,74,.5); }
+
+  /* ─── Petals ─── */
+  .petal {
+    position: fixed; top: -60px;
+    pointer-events: none; z-index: 8000;
+    font-size: 1.4rem;
+    animation: petalFall linear forwards;
+    will-change: transform, opacity;
+  }
+  @keyframes petalFall {
+    0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity: .9; }
+    50%  { transform: translateY(50vh) rotate(180deg) translateX(30px); opacity: .7; }
+    100% { transform: translateY(110vh) rotate(360deg) translateX(-20px); opacity: 0; }
+  }
+
+  /* ─── Nav ─── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(254,249,231,.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .9rem 2rem;
+    box-shadow: 0 2px 16px rgba(245,200,66,.2);
+  }
+  .nav-logo {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.6rem; color: var(--coral);
+  }
+  .nav-links { display: flex; gap: 1.4rem; }
+  .nav-links a {
+    text-decoration: none; color: var(--dark);
+    font-weight: 600; font-size: .95rem;
+    padding: .3rem .7rem; border-radius: 20px;
+    transition: background .2s, color .2s;
+  }
+  .nav-links a:hover { background: var(--coral); color: #fff; }
+
+  /* ─── Hero ─── */
+  #hero {
+    min-height: 90vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 3rem 1.5rem;
+    background: radial-gradient(ellipse at 60% 40%, #FDE68A55 0%, transparent 70%);
+    position: relative; overflow: hidden;
+  }
+  .hero-swan { font-size: clamp(5rem, 12vw, 9rem); animation: floatBob 4s ease-in-out infinite; }
+  @keyframes floatBob {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-16px); }
+  }
+  .hero-h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    color: var(--coral); margin-top: 1rem;
+    line-height: 1.15;
+  }
+  .hero-sub {
+    max-width: 540px; margin: 1rem auto 0;
+    font-size: 1.1rem; color: #7a5c3a; font-weight: 300;
+    line-height: 1.7;
+  }
+  .flower-hint {
+    margin-top: 2rem;
+    background: rgba(245,200,66,.25);
+    border: 1.5px dashed var(--gold);
+    border-radius: 30px; padding: .6rem 1.4rem;
+    font-size: .92rem; color: #8a6530;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(245,200,66,.4); }
+    50%       { box-shadow: 0 0 0 10px rgba(245,200,66,0); }
+  }
+
+  /* ─── Spawned flowers ─── */
+  .bloom {
+    position: fixed; pointer-events: none; z-index: 7000;
+    font-size: 1.6rem;
+    animation: bloomRise 2.4s ease-out forwards;
+    will-change: transform, opacity;
+  }
+  @keyframes bloomRise {
+    0%   { transform: translateY(0) scale(.3) rotate(0deg); opacity: 1; }
+    60%  { opacity: 1; }
+    100% { transform: translateY(-160px) scale(1.1) rotate(30deg); opacity: 0; }
+  }
+
+  /* ─── Section Shared ─── */
+  section { padding: 5rem 1.5rem; max-width: 1000px; margin: 0 auto; }
+  .section-tag {
+    display: inline-block;
+    background: var(--coral); color: #fff;
+    border-radius: 20px; padding: .25rem .85rem;
+    font-size: .78rem; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: .8rem;
+  }
+  .section-h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--dark); line-height: 1.2; margin-bottom: .7rem;
+  }
+  .section-lead { font-size: 1.05rem; color: #7a5c3a; max-width: 560px; line-height: 1.7; }
+
+  /* ─── Chalkboard ─── */
+  #chalkboard-section { text-align: center; }
+  .chalkboard-wrap {
+    margin: 2.5rem auto 0;
+    max-width: 680px;
+    background: #2D5A27;
+    border: 14px solid #6B3F1A;
+    border-radius: 12px;
+    box-shadow: inset 0 0 30px rgba(0,0,0,.35), 0 12px 40px rgba(0,0,0,.2);
+    padding: 2.5rem 2rem;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    min-height: 200px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  /* chalk dust canvas overlay */
+  #chalkCanvas {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+  }
+  .chalk-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    color: var(--chalk);
+    line-height: 1.6; text-align: center;
+    position: relative; z-index: 2;
+    opacity: 0; transition: opacity .8s ease;
+    text-shadow: 0 0 6px rgba(216,232,200,.4);
+    padding: 0 .5rem;
+  }
+  .chalk-text.visible { opacity: 1; }
+  .chalk-hint {
+    position: absolute; bottom: .8rem; right: 1rem;
+    font-size: .78rem; color: rgba(216,232,200,.6);
+    z-index: 3;
+  }
+  .eraser-btn {
+    margin-top: 1.4rem;
+    padding: .65rem 1.8rem;
+    background: #6B3F1A; color: #f0d9b5;
+    border: none; border-radius: 8px;
+    font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: background .2s;
+  }
+  .eraser-btn:hover { background: #8B5320; }
+
+  /* chalkboard tally dots */
+  .chalkboard-frame-top {
+    display: flex; justify-content: center; gap: .5rem;
+    margin-bottom: .6rem;
+  }
+  .chalk-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: rgba(216,232,200,.5);
+  }
+
+  /* ─── Swan Academy ─── */
+  #game-section { text-align: center; }
+  #gameCanvas {
+    border: 4px solid var(--gold);
+    border-radius: 16px;
+    background: linear-gradient(180deg, #C6E8F5 0%, #E8F4FB 100%);
+    display: block; margin: 2rem auto 0;
+    max-width: 100%;
+    cursor: pointer;
+    box-shadow: 0 8px 32px rgba(245,200,66,.3);
+  }
+  .game-controls {
+    display: flex; gap: 1rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap;
+  }
+  .game-btn {
+    padding: .65rem 1.8rem;
+    border: none; border-radius: 30px;
+    font-family: 'Fredoka One', cursive; font-size: 1.1rem;
+    cursor: pointer; transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 14px rgba(0,0,0,.12);
+  }
+  .game-btn.primary { background: var(--coral); color: #fff; }
+  .game-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 7px 20px rgba(232,96,74,.4); }
+  .game-btn.secondary { background: var(--gold); color: var(--dark); }
+  .game-btn.secondary:hover { transform: translateY(-2px); }
+  .score-display {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem; color: var(--coral);
+    margin-top: .8rem;
+  }
+
+  /* ─── Achievement Modal ─── */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 5000;
+    background: rgba(0,0,0,.45);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity .4s;
+  }
+  .modal-overlay.show { opacity: 1; pointer-events: all; }
+  .modal-card {
+    background: var(--white);
+    border-radius: 24px; padding: 2.5rem 2rem;
+    max-width: 460px; width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    transform: scale(.85); transition: transform .4s;
+    position: relative;
+  }
+  .modal-overlay.show .modal-card { transform: scale(1); }
+  .modal-emoji { font-size: 4rem; }
+  .modal-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.9rem; color: var(--coral); margin: .6rem 0 .4rem;
+  }
+  .modal-msg { font-size: 1.05rem; color: #6a4e35; line-height: 1.6; }
+  .modal-close {
+    margin-top: 1.4rem;
+    padding: .6rem 1.8rem;
+    background: var(--coral); color: #fff;
+    border: none; border-radius: 30px;
+    font-family: 'Fredoka One', cursive; font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  /* ─── Footer ─── */
+  footer {
+    text-align: center; padding: 2.5rem 1rem 3rem;
+    background: linear-gradient(0deg, #FDE68A44, transparent);
+    font-size: .9rem; color: #a07850;
+  }
+  footer .foot-heart { color: var(--coral); font-size: 1.2rem; }
+
+  /* ─── Scrollbar ─── */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 600px) {
+    nav { padding: .7rem 1rem; }
+    .nav-links a { font-size: .82rem; padding: .25rem .5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     INTRO SCREEN
+══════════════════════════════════════════════════ -->
+<div id="intro">
+  <canvas id="intro-canvas"></canvas>
+  <h1 class="intro-title">Welcome, Sunshine ✨</h1>
+  <p class="intro-subtitle">A little something just for you 🌸</p>
+  <button class="intro-btn" onclick="enterMain()">Enter →</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     NAV
+══════════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-logo">🦢 Lina</div>
+  <div class="nav-links">
+    <a href="#hero">Home</a>
+    <a href="#chalkboard-section">Chalkboard</a>
+    <a href="#game-section">Swan Game</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-swan">🦢</div>
+  <h1 class="hero-h1">Hey, you wonderful human 🌷</h1>
+  <p class="hero-sub">
+    This tiny world was made just for you — full of sweet things,
+    a chalkboard with secrets, and a game where swans catch roses. 🌹
+  </p>
+  <p class="flower-hint">💡 Click anywhere to grow flowers!</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     CHALKBOARD
+══════════════════════════════════════════════════ -->
+<section id="chalkboard-section">
+  <span class="section-tag">🍎 For the Future Teacher</span>
+  <h2 class="section-h2">The Magic Chalkboard</h2>
+  <p class="section-lead">Erase the chalk dust to reveal a message just for you. Every click shows a new one! ✨</p>
+
+  <div class="chalkboard-frame-top">
+    <div class="chalk-dot"></div><div class="chalk-dot"></div><div class="chalk-dot"></div>
+    <div class="chalk-dot"></div><div class="chalk-dot"></div>
+  </div>
+
+  <div class="chalkboard-wrap" id="chalkboard" onclick="revealChalk()">
+    <canvas id="chalkCanvas"></canvas>
+    <p class="chalk-text" id="chalkText"></p>
+    <span class="chalk-hint">tap to erase ✦</span>
+  </div>
+  <button class="eraser-btn" onclick="nextChalk()">🧹 Next Message</button>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SWAN ACADEMY GAME
+══════════════════════════════════════════════════ -->
+<section id="game-section">
+  <span class="section-tag">🎮 Mini-Game</span>
+  <h2 class="section-h2">Swan Academy 🦢</h2>
+  <p class="section-lead">
+    Guide the swan to catch 📚 books, 🍎 apples, and 🌹 roses — avoid the ☁️ rain clouds!
+    Reach scores of 10, 20 &amp; 30 to unlock special cards.
+  </p>
+  <canvas id="gameCanvas" width="620" height="400"></canvas>
+  <div class="score-display" id="scoreDisplay">Score: 0 &nbsp;|&nbsp; Best: 0</div>
+  <div class="game-controls">
+    <button class="game-btn primary" id="startBtn" onclick="startGame()">▶ Start Game</button>
+    <button class="game-btn secondary" onclick="resetGame()">↺ Restart</button>
+  </div>
+  <p style="margin-top:.8rem; font-size:.85rem; color:#a07850;">
+    Use ← → arrow keys or tap the left/right sides of the canvas on mobile.
+  </p>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     ACHIEVEMENT MODAL
+══════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-card">
+    <div class="modal-emoji" id="modalEmoji">🌟</div>
+    <h2 class="modal-title" id="modalTitle">Achievement!</h2>
+    <p class="modal-msg" id="modalMsg">You did it!</p>
+    <button class="modal-close" onclick="closeModal()">Keep going! ✨</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════ -->
+<footer>
+  <p>Made with <span class="foot-heart">♥</span> for someone truly special &nbsp;🌸🦢🌹</p>
+  <p style="margin-top:.4rem; font-size:.8rem; opacity:.6;">© 2026 · A little corner of the internet, just for you</p>
+</footer>
+
+<!-- ═══════════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════════════ -->
+<script>
+/* ─────────────── INTRO SWAN ANIMATION ─────────── */
+(function () {
+  const canvas = document.getElementById('intro-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, swanX, time = 0;
+  const FLOWERS = ['🌸','🌷','🌺','🌹'];
+
+  function resize() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    W = canvas.width  = Math.min(700, rect.width);
+    H = canvas.height = 260;
+    swanX = -120;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function drawLake(t) {
+    // sky already handled by intro gradient background
+    // lake surface
+    ctx.clearRect(0, 0, W, H);
+
+    // water ripple
+    const lakeY = H * 0.52;
+    const grad = ctx.createLinearGradient(0, lakeY, 0, H);
+    grad.addColorStop(0, '#7EC8E3cc');
+    grad.addColorStop(1, '#4fa3c4cc');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, lakeY, W, H - lakeY);
+
+    // ripple lines
+    ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+    ctx.lineWidth = 1.5;
+    for (let i = 0; i < 5; i++) {
+      const y = lakeY + 18 + i * 28 + Math.sin(t * .8 + i) * 4;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      for (let x = 0; x <= W; x += 6) {
+        ctx.lineTo(x, y + Math.sin((x / 40) + t + i) * 3);
+      }
+      ctx.stroke();
+    }
+
+    // lily pads
+    [[.2, lakeY + 40], [.75, lakeY + 60], [.5, lakeY + 80]].forEach(([rx, ry]) => {
+      ctx.beginPath();
+      ctx.ellipse(rx * W, ry + Math.sin(t + rx * 5) * 2, 20, 10, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#4a9e5c';
+      ctx.fill();
+    });
+  }
+
+  function drawSwan(x, y, t) {
+    const sz = 2.8;
+    ctx.save();
+    ctx.translate(x, y);
+
+    // body
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 38 * sz / 2.8, 22 * sz / 2.8, -0.1, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFFEF0';
+    ctx.shadowColor = 'rgba(0,0,0,.12)';
+    ctx.shadowBlur = 8;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    // wing detail
+    ctx.beginPath();
+    ctx.ellipse(-6, 2, 28 * sz / 2.8, 14 * sz / 2.8, -.15, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,.6)';
+    ctx.fill();
+
+    // neck & head
+    const neckSway = Math.sin(t * 1.2) * 4;
+    ctx.beginPath();
+    ctx.moveTo(16, -4);
+    ctx.quadraticCurveTo(28 + neckSway, -30, 22 + neckSway, -46);
+    ctx.lineWidth = 9;
+    ctx.strokeStyle = '#FFFEF0';
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    // head
+    ctx.beginPath();
+    ctx.arc(22 + neckSway, -49, 9, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFFEF0';
+    ctx.fill();
+
+    // beak
+    ctx.beginPath();
+    ctx.moveTo(30 + neckSway, -50);
+    ctx.lineTo(42 + neckSway, -47);
+    ctx.lineTo(30 + neckSway, -44);
+    ctx.closePath();
+    ctx.fillStyle = '#F5A623';
+    ctx.fill();
+
+    // eye
+    ctx.beginPath();
+    ctx.arc(26 + neckSway, -51, 2.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#222';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(27 + neckSway, -52, .8, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+
+    // tail feathers
+    ctx.beginPath();
+    ctx.moveTo(-38, 2);
+    ctx.quadraticCurveTo(-52, -8, -46, 8);
+    ctx.fillStyle = '#F0F0E0';
+    ctx.fill();
+
+    // reflection
+    ctx.globalAlpha = 0.18;
+    ctx.scale(1, -0.4);
+    ctx.translate(0, -12);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 38 * sz / 2.8, 22 * sz / 2.8, -0.1, 0, Math.PI * 2);
+    ctx.fillStyle = '#7EC8E3';
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  // floating flowers in intro
+  const introFlowers = Array.from({length: 8}, (_, i) => ({
+    x: Math.random() * 700, y: Math.random() * 200,
+    e: FLOWERS[Math.floor(Math.random() * FLOWERS.length)],
+    s: 0.6 + Math.random() * 0.6, ph: Math.random() * Math.PI * 2
+  }));
+
+  function loop(ts) {
+    if (!introRunning) return;
+    time = ts / 1000;
+    drawLake(time);
+    const lakeY = H * 0.52;
+    const speed = 55; // px per second
+    swanX += speed / 60;
+    if (swanX > W + 150) swanX = -120;
+    drawSwan(swanX, lakeY - 14, time);
+
+    // floating flower emojis
+    ctx.font = '20px serif';
+    introFlowers.forEach(f => {
+      f.y = 20 + Math.sin(time * .6 + f.ph) * 12 + f.ph * 20;
+      ctx.globalAlpha = 0.65 + Math.sin(time + f.ph) * .2;
+      ctx.font = `${f.s * 22}px serif`;
+      ctx.fillText(f.e, f.x + Math.sin(time * .4 + f.ph) * 8, f.y);
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(loop);
+  }
+  let introRunning = true;
+  requestAnimationFrame(loop);
+
+  window._stopIntro = () => { introRunning = false; };
+})();
+
+/* ─────────────── INTRO EXIT ─────────────── */
+function enterMain() {
+  window._stopIntro();
+  const intro = document.getElementById('intro');
+  intro.classList.add('fade-out');
+  setTimeout(() => { intro.style.display = 'none'; }, 1050);
+  startPetals();
+  initChalkboard();
+}
+
+/* ─────────────── FLOATING PETALS ─────────── */
+const PETAL_EMOJIS = ['🌸','🌷','🌺','🌹','🪷'];
+let petalTimer;
+function startPetals() {
+  spawnPetal();
+  petalTimer = setInterval(spawnPetal, 900);
+}
+function spawnPetal() {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = PETAL_EMOJIS[Math.floor(Math.random() * PETAL_EMOJIS.length)];
+  p.style.left = Math.random() * 100 + 'vw';
+  const dur = 6 + Math.random() * 6;
+  p.style.animationDuration = dur + 's';
+  p.style.fontSize = (1 + Math.random() * .8) + 'rem';
+  document.body.appendChild(p);
+  setTimeout(() => p.remove(), dur * 1000 + 200);
+}
+
+/* ─────────────── CLICK-TO-BLOOM ─────────── */
+document.addEventListener('click', e => {
+  if (e.target.closest('#intro, nav, .chalkboard-wrap, .eraser-btn, #gameCanvas, .game-btn, .modal-card, .modal-close, .intro-btn')) return;
+  spawnBloom(e.clientX, e.clientY);
+});
+
+function spawnBloom(x, y) {
+  const b = document.createElement('div');
+  b.className = 'bloom';
+  b.textContent = PETAL_EMOJIS[Math.floor(Math.random() * PETAL_EMOJIS.length)];
+  b.style.left = x - 14 + 'px';
+  b.style.top  = y - 14 + 'px';
+  document.body.appendChild(b);
+  setTimeout(() => b.remove(), 2500);
+}
+
+/* ─────────────── CHALKBOARD ─────────── */
+const CHALK_MESSAGES = [
+  "You're going to make an absolutely amazing teacher! 🍎",
+  "A great teacher takes a hand, opens a mind, and touches a heart. 💛",
+  "The world needs your kindness, your patience, and your spark. ✨",
+  "Every student who meets you will be so lucky. 🌟",
+  "Teaching is the one profession that creates all other professions. 📚",
+  "You already have the most important quality — a heart that truly cares. 🌷",
+  "One day a student will remember your name and smile. That's your legacy. 🦋",
+  "You bring sunshine into every room you walk into. ☀️",
+  "Smart, warm, and wonderful — you're going to change lives. 🌸",
+  "Future teachers don't just teach subjects. They teach courage. You've got it. 💪",
+];
+
+let chalkIdx = 0, chalkRevealed = false;
+let chalkCtx, chalkW, chalkH;
+let dustParticles = [];
+
+function initChalkboard() {
+  const board = document.getElementById('chalkboard');
+  const canvas = document.getElementById('chalkCanvas');
+  chalkW = canvas.width  = board.offsetWidth;
+  chalkH = canvas.height = board.offsetHeight;
+  chalkCtx = canvas.getContext('2d');
+  drawDust();
+  document.getElementById('chalkText').textContent = CHALK_MESSAGES[chalkIdx];
+}
+
+function drawDust() {
+  if (!chalkCtx) return;
+  chalkCtx.clearRect(0, 0, chalkW, chalkH);
+  const grad = chalkCtx.createRadialGradient(chalkW/2, chalkH/2, 0, chalkW/2, chalkH/2, chalkW*.7);
+  grad.addColorStop(0, 'rgba(180,210,165,0.78)');
+  grad.addColorStop(1, 'rgba(130,170,120,0.55)');
+  chalkCtx.fillStyle = grad;
+  chalkCtx.fillRect(0, 0, chalkW, chalkH);
+
+  // chalk streaks
+  for (let i = 0; i < 70; i++) {
+    chalkCtx.strokeStyle = `rgba(200,230,185,${.15 + Math.random()*.25})`;
+    chalkCtx.lineWidth = 1 + Math.random() * 2.5;
+    chalkCtx.beginPath();
+    const x = Math.random() * chalkW;
+    const y = Math.random() * chalkH;
+    chalkCtx.moveTo(x, y);
+    chalkCtx.lineTo(x + (Math.random()-0.5)*60, y + (Math.random()-0.5)*20);
+    chalkCtx.stroke();
+  }
+  chalkRevealed = false;
+  document.getElementById('chalkText').classList.remove('visible');
+}
+
+function revealChalk() {
+  if (chalkRevealed) return;
+  chalkRevealed = true;
+  const steps = 30;
+  let step = 0;
+  const interval = setInterval(() => {
+    step++;
+    const alpha = 1 - step / steps;
+    chalkCtx.clearRect(0, 0, chalkW, chalkH);
+    if (alpha > 0) {
+      const grad = chalkCtx.createRadialGradient(chalkW/2, chalkH/2, 0, chalkW/2, chalkH/2, chalkW*.7);
+      grad.addColorStop(0, `rgba(180,210,165,${0.78 * alpha})`);
+      grad.addColorStop(1, `rgba(130,170,120,${0.55 * alpha})`);
+      chalkCtx.fillStyle = grad;
+      chalkCtx.fillRect(0, 0, chalkW, chalkH);
+
+      for (let i = 0; i < 70 * alpha; i++) {
+        chalkCtx.strokeStyle = `rgba(200,230,185,${(.15 + Math.random()*.25)*alpha})`;
+        chalkCtx.lineWidth = 1 + Math.random() * 2.5;
+        chalkCtx.beginPath();
+        const x = Math.random() * chalkW;
+        const y = Math.random() * chalkH;
+        chalkCtx.moveTo(x, y);
+        chalkCtx.lineTo(x + (Math.random()-0.5)*60, y + (Math.random()-0.5)*20);
+        chalkCtx.stroke();
+      }
+    }
+    if (step >= steps) {
+      clearInterval(interval);
+      document.getElementById('chalkText').classList.add('visible');
+    }
+  }, 30);
+}
+
+function nextChalk() {
+  chalkIdx = (chalkIdx + 1) % CHALK_MESSAGES.length;
+  document.getElementById('chalkText').textContent = CHALK_MESSAGES[chalkIdx];
+  document.getElementById('chalkText').classList.remove('visible');
+  chalkRevealed = false;
+  // resize canvas in case layout changed
+  const board = document.getElementById('chalkboard');
+  const canvas = document.getElementById('chalkCanvas');
+  chalkW = canvas.width  = board.offsetWidth;
+  chalkH = canvas.height = board.offsetHeight;
+  drawDust();
+}
+
+/* ─────────────── SWAN GAME ─────────── */
+const gc = document.getElementById('gameCanvas');
+const gctx = gc.getContext('2d');
+const GW = gc.width, GH = gc.height;
+
+const ITEMS = ['🍎','📚','🌹','🌷','⭐'];
+const CLOUDS = ['☁️'];
+
+let gameState = 'idle'; // idle | playing | dead
+let score = 0, bestScore = 0, frame = 0;
+let swan = { x: GW/2, y: GH - 70, w: 60, speed: 5 };
+let fallingItems = [];
+let keys = {};
+let animId;
+let unlockedMilestones = new Set();
+const MILESTONES = [
+  { score: 10, emoji: '🌸', title: 'Sweet Collector!', msg: "10 points already? You're incredible — just like the teacher you're going to be! 🍎" },
+  { score: 20, emoji: '🌹', title: 'Rose Champion!', msg: "20 points! You handle challenges with such grace. The classroom will be your stage! 📚" },
+  { score: 30, emoji: '🏆', title: 'Swan Academy Graduate!', msg: "30 points! You're unstoppable, brilliant, and wonderful. The world is SO lucky to have you. 🌟" },
+];
+
+document.addEventListener('keydown', e => { keys[e.key] = true; });
+document.addEventListener('keyup',   e => { keys[e.key] = false; });
+
+// mobile touch on canvas
+let touchX = null;
+gc.addEventListener('touchstart', e => {
+  e.preventDefault();
+  const rect = gc.getBoundingClientRect();
+  touchX = e.touches[0].clientX - rect.left;
+}, {passive: false});
+gc.addEventListener('touchmove', e => {
+  e.preventDefault();
+  const rect = gc.getBoundingClientRect();
+  touchX = e.touches[0].clientX - rect.left;
+}, {passive: false});
+gc.addEventListener('touchend', () => { touchX = null; });
+
+function startGame() {
+  if (gameState === 'playing') return;
+  gameState = 'playing';
+  score = 0; frame = 0;
+  fallingItems = [];
+  unlockedMilestones.clear();
+  swan.x = GW / 2;
+  document.getElementById('startBtn').textContent = '▶ Playing...';
+  if (animId) cancelAnimationFrame(animId);
+  gameLoop();
+}
+
+function resetGame() {
+  if (animId) cancelAnimationFrame(animId);
+  gameState = 'idle';
+  score = 0; frame = 0; fallingItems = [];
+  unlockedMilestones.clear();
+  swan.x = GW / 2;
+  document.getElementById('startBtn').textContent = '▶ Start Game';
+  updateScoreDisplay();
+  drawIdleScreen();
+}
+
+function gameLoop() {
+  if (gameState !== 'playing') return;
+  frame++;
+  update();
+  drawGame();
+  updateScoreDisplay();
+  animId = requestAnimationFrame(gameLoop);
+}
+
+function update() {
+  // move swan
+  if (keys['ArrowLeft']  || keys['a']) swan.x = Math.max(30, swan.x - swan.speed);
+  if (keys['ArrowRight'] || keys['d']) swan.x = Math.min(GW - 30, swan.x + swan.speed);
+  if (touchX !== null) {
+    const scale = GW / gc.getBoundingClientRect().width;
+    const tx = touchX * scale;
+    if (tx < swan.x - 8) swan.x = Math.max(30, swan.x - swan.speed);
+    else if (tx > swan.x + 8) swan.x = Math.min(GW - 30, swan.x + swan.speed);
+  }
+
+  // spawn items — faster as score grows
+  const spawnRate = Math.max(30, 70 - score);
+  if (frame % spawnRate === 0) {
+    const isCloud = Math.random() < 0.28;
+    fallingItems.push({
+      x: 30 + Math.random() * (GW - 60),
+      y: -24,
+      e: isCloud ? '☁️' : ITEMS[Math.floor(Math.random() * ITEMS.length)],
+      cloud: isCloud,
+      speed: 2.2 + Math.random() * 1.4 + score * .04,
+    });
+  }
+
+  // update & collide
+  for (let i = fallingItems.length - 1; i >= 0; i--) {
+    const it = fallingItems[i];
+    it.y += it.speed;
+    if (it.y > GH + 30) { fallingItems.splice(i, 1); continue; }
+
+    const dx = Math.abs(it.x - swan.x);
+    const dy = Math.abs(it.y - swan.y);
+    if (dx < 36 && dy < 28) {
+      fallingItems.splice(i, 1);
+      if (it.cloud) {
+        gameState = 'dead';
+        document.getElementById('startBtn').textContent = '▶ Start Game';
+        if (score > bestScore) bestScore = score;
+        drawDeadScreen();
+        cancelAnimationFrame(animId);
+        return;
+      } else {
+        score++;
+        checkMilestones();
+      }
+    }
+  }
+}
+
+function checkMilestones() {
+  MILESTONES.forEach(m => {
+    if (score >= m.score && !unlockedMilestones.has(m.score)) {
+      unlockedMilestones.add(m.score);
+      showModal(m.emoji, m.title, m.msg);
+    }
+  });
+}
+
+function drawGame() {
+  gctx.clearRect(0, 0, GW, GH);
+
+  // sky gradient
+  const skyGrad = gctx.createLinearGradient(0, 0, 0, GH);
+  skyGrad.addColorStop(0, '#C6E8F5');
+  skyGrad.addColorStop(1, '#E8F4FB');
+  gctx.fillStyle = skyGrad;
+  gctx.fillRect(0, 0, GW, GH);
+
+  // gentle waves at bottom
+  gctx.fillStyle = 'rgba(126,200,227,0.35)';
+  gctx.beginPath();
+  gctx.moveTo(0, GH - 40);
+  for (let x = 0; x <= GW; x += 8) {
+    gctx.lineTo(x, GH - 40 + Math.sin((x / 50) + frame * .04) * 6);
+  }
+  gctx.lineTo(GW, GH);
+  gctx.lineTo(0, GH);
+  gctx.closePath();
+  gctx.fill();
+
+  // score ribbon
+  gctx.fillStyle = 'rgba(255,255,255,0.55)';
+  gctx.beginPath();
+  gctx.roundRect(10, 10, 130, 36, 18);
+  gctx.fill();
+  gctx.font = 'bold 17px Outfit, sans-serif';
+  gctx.fillStyle = '#C0392B';
+  gctx.fillText('Score: ' + score, 24, 33);
+
+  // falling items
+  gctx.font = '26px serif';
+  fallingItems.forEach(it => {
+    gctx.globalAlpha = it.cloud ? .85 : 1;
+    gctx.fillText(it.e, it.x - 13, it.y + 8);
+  });
+  gctx.globalAlpha = 1;
+
+  // swan
+  drawGameSwan(swan.x, swan.y, frame * .07);
+}
+
+function drawGameSwan(x, y, t) {
+  const c = gctx;
+  c.save(); c.translate(x, y);
+
+  // body
+  c.beginPath();
+  c.ellipse(0, 0, 28, 16, -.08, 0, Math.PI*2);
+  c.fillStyle = '#FFFEF0';
+  c.shadowColor = 'rgba(0,0,0,.15)'; c.shadowBlur = 6;
+  c.fill(); c.shadowBlur = 0;
+
+  // wing shimmer
+  c.beginPath();
+  c.ellipse(-3, 2, 22, 11, -.12, 0, Math.PI*2);
+  c.fillStyle = 'rgba(255,255,255,.5)';
+  c.fill();
+
+  // neck
+  const ns = Math.sin(t) * 3;
+  c.beginPath();
+  c.moveTo(12, -4);
+  c.quadraticCurveTo(20+ns, -22, 16+ns, -34);
+  c.lineWidth = 7; c.strokeStyle = '#FFFEF0';
+  c.lineCap = 'round'; c.stroke();
+
+  // head
+  c.beginPath(); c.arc(16+ns, -37, 7, 0, Math.PI*2);
+  c.fillStyle = '#FFFEF0'; c.fill();
+
+  // beak
+  c.beginPath();
+  c.moveTo(22+ns, -38); c.lineTo(31+ns, -35); c.lineTo(22+ns, -32);
+  c.closePath(); c.fillStyle = '#F5A623'; c.fill();
+
+  // eye
+  c.beginPath(); c.arc(19+ns, -39, 2, 0, Math.PI*2);
+  c.fillStyle = '#222'; c.fill();
+
+  c.restore();
+}
+
+function drawIdleScreen() {
+  gctx.clearRect(0, 0, GW, GH);
+  const sky = gctx.createLinearGradient(0,0,0,GH);
+  sky.addColorStop(0,'#C6E8F5'); sky.addColorStop(1,'#E8F4FB');
+  gctx.fillStyle = sky; gctx.fillRect(0,0,GW,GH);
+
+  gctx.font = 'bold 28px Fredoka One, cursive';
+  gctx.fillStyle = '#E8604A';
+  gctx.textAlign = 'center';
+  gctx.fillText('🦢 Swan Academy', GW/2, GH/2 - 20);
+  gctx.font = '18px Outfit, sans-serif';
+  gctx.fillStyle = '#5a8fa0';
+  gctx.fillText('Press ▶ Start to play!', GW/2, GH/2 + 16);
+  gctx.textAlign = 'left';
+  drawGameSwan(GW/2, GH - 80, 0);
+}
+
+function drawDeadScreen() {
+  gctx.clearRect(0, 0, GW, GH);
+  const sky = gctx.createLinearGradient(0,0,0,GH);
+  sky.addColorStop(0,'#e8d0d0'); sky.addColorStop(1,'#f5e0e0');
+  gctx.fillStyle = sky; gctx.fillRect(0,0,GW,GH);
+
+  gctx.textAlign = 'center';
+  gctx.font = 'bold 30px Fredoka One, cursive';
+  gctx.fillStyle = '#C0392B';
+  gctx.fillText('Oh no! A cloud got you! ☁️', GW/2, GH/2 - 30);
+  gctx.font = '20px Outfit, sans-serif';
+  gctx.fillStyle = '#7a3030';
+  gctx.fillText('Score: ' + score + '   Best: ' + bestScore, GW/2, GH/2 + 10);
+  gctx.font = '16px Outfit, sans-serif';
+  gctx.fillStyle = '#9a5050';
+  gctx.fillText('Press Restart to try again 🌸', GW/2, GH/2 + 44);
+  gctx.textAlign = 'left';
+}
+
+function updateScoreDisplay() {
+  document.getElementById('scoreDisplay').textContent =
+    'Score: ' + score + '  |  Best: ' + bestScore;
+}
+
+/* ─────────────── ACHIEVEMENT MODAL ─────────── */
+function showModal(emoji, title, msg) {
+  document.getElementById('modalEmoji').textContent = emoji;
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalMsg').textContent   = msg;
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+
+/* ─────────────── INIT ─────────── */
+drawIdleScreen();
+
+// resize chalkboard canvas on window resize
+window.addEventListener('resize', () => {
+  if (document.getElementById('intro').style.display === 'none') {
+    initChalkboard();
+  }
+});
+</script>
+</body>
+</html>
